@@ -1749,7 +1749,7 @@ SD-01.5／14.1 的 access、resource、catalog、reasoning、workflow、executio
 
 `./gradlew clean build` 執行所有 unit tests 與 web integrationTest。只有 web 套用 Spring Boot packaging；正式 JAR 路徑 `web/build/libs/ai-devops-platform-0.0.1-SNAPSHOT.jar`。MQ／ST、test fixtures、gold 不得進入 production runtime。SD-16 的 mock adapters 僅由明確 demo profile 啟用，合成帳密放外部 demo 設定，不打包進 JAR。
 
-本次骨架測試涵蓋 27 項行為，實際公司 MQ／ST 案例仍 NOT_RUN；不得以 harness 通過宣稱 Qwen 或 Jenkins 整合通過。既有版本 Java 21、Spring Boot 4.1.1、Gradle Wrapper 9.8.1、group `com.delta.dms.ops` 持續使用。
+本次骨架測試涵蓋 27 項行為，實際公司 MQ／ST 案例仍 NOT_RUN。Qwen 與 Jenkins 整合結果以各自的實際驗收為準。Java toolchain 為 21，group 為 `com.delta.dms.ops`。Spring Boot、Spring AI 與 Gradle Wrapper 的現行版本見[開發環境](../../README.md#開發環境)。
 
 ## SD-15.4 來源與 Skills
 

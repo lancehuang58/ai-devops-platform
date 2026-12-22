@@ -77,13 +77,14 @@ class ManagementLoginIT {
         return "_csrf=" + enc(csrf) + "&username=" + enc(username) + "&password=" + enc(password);
     }
 
-    /** Spring Security 以 sendRedirect 輸出絕對 Location，比對時只取 path 與 query。 */
+    /** 比對相對或絕對 Location 的路徑與查詢字串。 */
     private String locationPath(HttpResponse<String> response) {
         String location = response.headers().firstValue("Location")
                 .orElseThrow(() -> new AssertionError("302 應攜帶 Location"));
         URI uri = URI.create(location);
-        String path = uri.isAbsolute() ? uri.getPath() : location;
-        return uri.getQuery() == null ? path : path + "?" + uri.getQuery();
+        String path = uri.getRawPath();
+        String query = uri.getRawQuery();
+        return query == null ? path : path + "?" + query;
     }
 
     private String enc(String value) { return URLEncoder.encode(value, StandardCharsets.UTF_8); }

@@ -61,7 +61,8 @@ export JIRA_TOKEN=... TEAMS_WEBHOOK=... LITELLM_API_KEY=...
 | 項目 | 設定 |
 |---|---|
 | Java | JDK 21 |
-| Spring Boot | 4.1.1 |
+| Spring Boot | 4.2.1 |
+| Spring AI | 2.1.1 |
 | Gradle | Wrapper 固定 9.8.1，使用 Groovy DSL，無須另外安裝 Gradle |
 | 專案座標 | `com.delta.dms.ops:ai-devops-platform:0.0.1-SNAPSHOT` |
 | Java package | `com.delta.dms.ops.aidevopsplatform` |
@@ -104,7 +105,7 @@ java -jar web/build/libs/ai-devops-platform-0.0.1-SNAPSHOT.jar
 
 在 IntelliJ IDEA 開啟專案根目錄或 `build.gradle`，使用 Gradle Wrapper 並將 Gradle JVM 設為 JDK 21，執行 `AiDevopsPlatformApplication` 即可。預設 profile 不啟用外部整合；platform 的 AI 對話需依下節明確設定後啟用。
 
-版本依據：[Spring Boot Gradle Plugin](https://docs.spring.io/spring-boot/gradle-plugin/)；建置骨架與 Wrapper 由 [Spring Initializr](https://start.spring.io/) 產生後整理。後續引入 Spring AI 時須另外鎖定並驗證相容版本。
+Spring AI 2.1.x 需要 Spring Boot 4.2.x。相容性與修補內容見 [Spring AI 專案設定](https://docs.spring.io/spring-ai/reference/get-started/project-setup.html)及 [2.1.1 發布公告](https://spring.io/blog/2026/12/18/spring-ai-2-1-1-and-2-0-4-available-now/)。
 
 ## 受管服務查詢 Demo
 
