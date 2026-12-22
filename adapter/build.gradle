@@ -1,7 +1,7 @@
 plugins { id 'java-test-fixtures' }
 description = 'Outbound and event adapters; test doubles stay in test fixtures'
 dependencies {
-    api platform('org.springframework.ai:spring-ai-bom:2.0.2')
+    api platform('org.springframework.ai:spring-ai-bom:2.1.1')
     implementation 'org.springframework.ai:spring-ai-openai'
     api 'org.springframework.ai:spring-ai-mcp'
 

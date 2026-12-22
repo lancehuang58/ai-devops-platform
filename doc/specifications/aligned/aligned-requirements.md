@@ -614,7 +614,7 @@ Jira webhook 只記錄外部觀測，不反向改平台狀態，也不觸發維�
 
 ## 15. 舊文件中仍然有效、直接沿用的內容
 
-- 技術基準：Java 21、Spring Boot 4.1、Spring AI、Gradle 六角形多模組模組化單體（SD-15）；PostgreSQL 為參考 DB；不以 Kafka／RabbitMQ／Redis 為前提。
+- 技術基準採 Java 21、Spring Boot 4.2、Spring AI 2.1 與 Gradle 六角形多模組單體（SD-15）。PostgreSQL 為參考 DB，架構不依賴 Kafka／RabbitMQ／Redis。
 - 單一對外 Bot（Teams 主要入口）＋Web 管理稽核介面（Web 檢視見 §17）；LDAP 認證、Teams 帳號連結、去重鍵與 canonical plan 讀回（SD-14.3 中非角色的部分）。
 - MCP → API → VM gateway 路由、無直接 SSH（SD-02.1～02.3）。
 - 方案與執行模型：solution_definition／execution_plan／plan_step／command_execution／attempt；CommandType、CommandResult、CommandExecutionStatus（SA-03.3、SA-04.4）。
@@ -701,7 +701,7 @@ Spring Boot 生態系由使用者指定；其餘依本平台架構（模組化�
 
 | 層 | 選擇 | 理由 |
 |---|---|---|
-| 語言／框架 | Java 21、Spring Boot 4.1（沿用 SD-15） | 已定 |
+| 語言／框架 | Java 21、Spring Boot 4.2、Spring AI 2.1（SD-15） | Spring AI 2.1.x 需要 Spring Boot 4.2.x |
 | 資料庫 | PostgreSQL（版本依 SD-14.8） | 唯一索引與部分唯一索引做去重（設計文件 B）；JSONB 保存原始 payload；`SELECT … FOR UPDATE SKIP LOCKED` 做多 worker 佇列；交易內條件更新做發送許可 |
 | Schema 版本 | Flyway | 版本化 SQL migration，可審查、可重放；由部署身分執行，App runtime 不持有 DDL 權限，Hibernate 只做 `validate` |
 | 資料存取 | Spring Data JPA（Hibernate）；清單篩選用 Specification＋分頁 | 與 Spring 生態一致；條件組合簡單。需要複雜報表 SQL 時再評估 jOOQ，不同時引入兩套 |
